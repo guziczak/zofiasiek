@@ -1341,10 +1341,6 @@ p + p { margin-top: var(--space-sm); }
   line-height: 1.55;
 }
 
-.cookie-banner__intro-short {
-  display: none;
-}
-
 .cookie-banner__actions {
   display: grid;
   grid-template-columns: repeat(2, max-content);
@@ -2351,14 +2347,11 @@ body.privacy-dialog-open {
 
   .cookie-banner__text {
     align-self: stretch;
+    max-width: 46em;
   }
 
-  .cookie-banner__intro-full {
+  .cookie-banner__text .cookie-banner__more {
     display: none;
-  }
-
-  .cookie-banner__intro-short {
-    display: inline;
   }
 
   .cookie-banner__actions .cookie-banner__more {
