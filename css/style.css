@@ -1341,20 +1341,16 @@ p + p { margin-top: var(--space-sm); }
   line-height: 1.55;
 }
 
+.cookie-banner__intro-short {
+  display: none;
+}
+
 .cookie-banner__actions {
   display: grid;
   grid-template-columns: repeat(2, max-content);
   gap: var(--space-xs);
   flex-shrink: 0;
   align-items: center;
-}
-
-.cookie-banner__links {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xs);
 }
 
 .cookie-banner__actions .btn {
@@ -1375,13 +1371,25 @@ p + p { margin-top: var(--space-sm); }
 
 .cookie-banner__more,
 .cookie-banner__settings {
-  display: inline-block;
-  padding: 0.5rem;
   color: var(--color-footer-text);
-  background: transparent;
-  font-size: var(--fs-sm);
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.cookie-banner__more {
+  white-space: nowrap;
+}
+
+.cookie-banner__actions .cookie-banner__more {
+  display: none;
+}
+
+.cookie-banner__settings {
+  grid-column: 1 / -1;
+  justify-self: end;
+  padding: 0.5rem;
+  background: transparent;
+  font-size: var(--fs-sm);
 }
 
 .cookie-banner__more:hover,
@@ -2341,8 +2349,27 @@ body.privacy-dialog-open {
     line-height: 1.3;
   }
 
-  .cookie-banner__more,
+  .cookie-banner__text {
+    align-self: stretch;
+  }
+
+  .cookie-banner__intro-full {
+    display: none;
+  }
+
+  .cookie-banner__intro-short {
+    display: inline;
+  }
+
+  .cookie-banner__actions .cookie-banner__more {
+    display: block;
+    justify-self: start;
+    font-size: var(--fs-sm);
+    padding: 0.25rem;
+  }
+
   .cookie-banner__settings {
+    grid-column: 2;
     padding: 0.25rem;
   }
 

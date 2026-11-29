@@ -31,6 +31,7 @@ const STR = (function () {
       privacyUrl: '/polityka-prywatnosci/',
       learnMore: 'Dowiedz się więcej',
       cookieIntro: 'Używamy niezbędnej pamięci przeglądarki. Możesz osobno zezwolić na Google Analytics 4 i interaktywną Mapę Google.',
+      cookieIntroMobile: ['Zapamiętujemy Twoje ustawienia.', 'Statystyki i mapa Google wymagają zgody.'],
       acceptAll: 'Akceptuj wszystkie',
       rejectOptional: 'Odrzuć opcjonalne',
       settings: 'Ustawienia',
@@ -94,6 +95,7 @@ const STR = (function () {
       privacyUrl: '/en/privacy-policy/',
       learnMore: 'Learn more',
       cookieIntro: 'We use essential browser storage. You can separately allow Google Analytics 4 and the interactive Google Map.',
+      cookieIntroMobile: ['We remember your settings.', 'Analytics and Google Maps need consent.'],
       acceptAll: 'Accept all',
       rejectOptional: 'Reject optional',
       settings: 'Settings',
@@ -157,6 +159,7 @@ const STR = (function () {
       privacyUrl: '/de/datenschutz/',
       learnMore: 'Mehr erfahren',
       cookieIntro: 'Wir verwenden notwendige Browser-Speicherfunktionen. Sie können Google Analytics 4 und die interaktive Google-Karte getrennt zulassen.',
+      cookieIntroMobile: ['Wir speichern Ihre Einstellungen.', 'Statistik und Google Maps sind optional.'],
       acceptAll: 'Alle akzeptieren',
       rejectOptional: 'Optionale Dienste ablehnen',
       settings: 'Einstellungen',
@@ -892,18 +895,20 @@ function resolveSiteUrl(path) {
 
 function renderPrivacyBanner() {
   if (!privacyBanner) return;
+  const learnMore = `<a class="cookie-banner__more" href="${resolveSiteUrl(STR.privacyUrl)}">${STR.learnMore}</a>`;
   privacyBanner.setAttribute('role', 'region');
   privacyBanner.setAttribute('aria-label', STR.privacySettings);
   privacyBanner.innerHTML = `
     <div class="cookie-banner__inner">
-      <p class="cookie-banner__text">${STR.cookieIntro}</p>
+      <p class="cookie-banner__text">
+        <span class="cookie-banner__intro-full">${STR.cookieIntro} ${learnMore}</span>
+        <span class="cookie-banner__intro-short">${STR.cookieIntroMobile.join('<br>')}</span>
+      </p>
       <div class="cookie-banner__actions">
         <button type="button" class="btn btn--primary btn--small" data-consent-accept-all>${STR.acceptAll}</button>
         <button type="button" class="btn btn--outline btn--small" data-consent-reject>${STR.rejectOptional}</button>
-        <div class="cookie-banner__links">
-          <a class="cookie-banner__more" href="${resolveSiteUrl(STR.privacyUrl)}">${STR.learnMore}</a>
-          <button type="button" class="cookie-banner__settings" data-consent-settings>${STR.settings}</button>
-        </div>
+        ${learnMore}
+        <button type="button" class="cookie-banner__settings" data-consent-settings>${STR.settings}</button>
       </div>
     </div>`;
 }
