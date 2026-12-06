@@ -1358,6 +1358,7 @@ p + p { margin-top: var(--space-sm); }
 .cookie-banner__actions .btn {
   min-height: 44px;
   white-space: nowrap;
+  transition-property: background-color, border-color, color;
 }
 
 .cookie-banner .btn--outline {
@@ -1967,9 +1968,29 @@ body.privacy-dialog-open {
   .cookie-banner__text {
     max-width: none;
   }
+}
+
+/* Leave room for three lines of consent copy before the banner stacks. */
+@media (768px < width <= 1024px) {
+  .cookie-banner__text {
+    flex: 1 0 20rem;
+  }
+
+  .cookie-banner__text:lang(de) {
+    flex-basis: min(24rem, 55%);
+  }
 
   .cookie-banner__actions {
-    justify-content: flex-end;
+    flex-shrink: 1;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    align-items: stretch;
+  }
+
+  .cookie-banner__actions .btn {
+    min-width: 0;
+    padding-inline: 0.75rem;
+    letter-spacing: 1px;
+    white-space: normal;
   }
 }
 
@@ -3312,6 +3333,11 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .cookie-banner__text,
+  .cookie-banner__actions {
+    transition-property: none;
   }
 
   .reveal,
