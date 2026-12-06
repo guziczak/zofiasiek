@@ -39,6 +39,10 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteBase /
 
+  # Retire the old WordPress URL for requests with this exact query.
+  RewriteCond %{QUERY_STRING} ^page_id=2267$
+  RewriteRule ^$ https://zofiasiek.pl/ [R=301,L,QSD]
+
   # Keep one canonical host and preserve the requested path and query string.
   RewriteCond %{HTTP_HOST} ^www\.zofiasiek\.pl$ [NC]
   RewriteRule ^ https://zofiasiek.pl%{REQUEST_URI} [R=301,L,NE]
