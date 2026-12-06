@@ -1,3 +1,7 @@
+function heroHeaderClearance(hero) {
+  return parseFloat(getComputedStyle(hero).getPropertyValue('--hero-header-gap'));
+}
+
 /* On homepages, derive consent spacing from the CURRENT natural layout.
    This replaces main.js's one-way compact fallback before DOMContentLoaded.
    Measure both modes synchronously: no intermediate class state is painted. */
@@ -5,19 +9,19 @@ initHeroCookiePlacement = function initRecoverableHeroCookiePlacement() {
   'use strict';
   const hero = document.querySelector('.hero');
   const content = hero?.querySelector('.hero__content');
+  const subtitle = content?.querySelector('.hero__subtitle');
   const primary = content?.querySelector('.hero__actions .btn--primary');
   const banner = document.querySelector('.cookie-banner');
   const header = document.querySelector('.header');
-  if (!hero || !content || !primary || !banner) return;
+  if (!hero || !content || !subtitle || !primary || !banner) return;
 
   const root = document.documentElement;
   const mobile = window.matchMedia('(max-width: 768px)');
   const GAP = 12;
-  const HEADER_GAP = 8;
   let frame = 0;
   let wasOverscrolling = false;
 
-  function measure() {
+  function measure(minimumTop) {
     const offset = parseFloat(getComputedStyle(content).top) || 0;
     const scroll = window.scrollY;
     // Remove the CURRENT interpolated parent offset, not its future target.
@@ -26,14 +30,14 @@ initHeroCookiePlacement = function initRecoverableHeroCookiePlacement() {
     const primaryBottom = primary.getBoundingClientRect().bottom - offset + scroll;
     const bannerInset = parseFloat(getComputedStyle(banner).bottom) || 0;
     const bannerTop = window.innerHeight - bannerInset - banner.offsetHeight;
-    const headerBottom = header?.getBoundingClientRect().bottom || 0;
     return {
       required: Math.max(0, Math.ceil(primaryBottom + GAP - bannerTop)),
-      safe: Math.max(0, Math.floor(naturalTop - headerBottom - HEADER_GAP))
+      safe: Math.max(0, Math.floor(naturalTop - minimumTop))
     };
   }
 
   function update() {
+    cancelAnimationFrame(frame);
     frame = 0;
     // iOS rubber-band coordinates are transient. Preserve the last settled
     // layout during the pull, then measure again when the document returns.
@@ -44,15 +48,16 @@ initHeroCookiePlacement = function initRecoverableHeroCookiePlacement() {
     const pending = root.classList.contains('privacy-banner-visible') &&
       banner.classList.contains('visible');
     const previouslyTight = hero.classList.contains('hero--cookie-tight');
+    const minimumTop = (header?.getBoundingClientRect().bottom || 0) + heroHeaderClearance(hero);
     // Always test the normal typography first. Testing the compact layout
     // itself cannot tell us whether the full layout fits again.
     hero.classList.remove('hero--cookie-tight');
     let lift = 0;
     if (pending) {
-      let fit = measure();
+      let fit = measure(minimumTop);
       if (mobile.matches && fit.required > fit.safe) {
         hero.classList.add('hero--cookie-tight');
-        fit = measure();
+        fit = measure(minimumTop);
       }
       lift = Math.min(fit.required, fit.safe);
     }
@@ -62,7 +67,16 @@ initHeroCookiePlacement = function initRecoverableHeroCookiePlacement() {
       if (next) content.style.setProperty('--hero-cookie-lift', next);
       else content.style.removeProperty('--hero-cookie-lift');
     }
-    if (changed || previouslyTight !== hero.classList.contains('hero--cookie-tight')) {
+    // A resize can put the previous phone or cookie animation above the new
+    // header clearance. Settle that movement before the browser paints.
+    const aboveLimit = subtitle.getBoundingClientRect().top + window.scrollY < minimumTop;
+    if (aboveLimit) {
+      content.style.removeProperty('--hero-phone-copy-lift');
+      for (const transition of content.getAnimations({ subtree: true })) {
+        if (transition.transitionProperty === 'top') transition.finish();
+      }
+    }
+    if (changed || aboveLimit || previouslyTight !== hero.classList.contains('hero--cookie-tight')) {
       scheduleMobilePhoneCtaPlacement();
     }
   }
@@ -77,9 +91,9 @@ initHeroCookiePlacement = function initRecoverableHeroCookiePlacement() {
       scheduleMobilePhoneCtaPlacement();
     }
   });
-  window.addEventListener('resize', requestUpdate, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
   window.addEventListener('pageshow', requestUpdate);
-  window.visualViewport?.addEventListener('resize', requestUpdate, { passive: true });
+  window.visualViewport?.addEventListener('resize', update, { passive: true });
   // Normal scrolling must not re-center the copy. Only a bounce recovery
   // needs this extra measurement; real size changes have their own hooks.
   window.addEventListener('scroll', () => {
@@ -121,6 +135,7 @@ initMobilePhoneCtaPlacement = function initGroupedPhonePlacement() {
   const ENTER_CLEARANCE = 12;
   const EXIT_CLEARANCE = 32;
   const content = actions.closest('.hero__content');
+  const hero = actions.closest('.hero');
   // Move only these three text elements. Relative offsets do not change
   // the hero's height, CTA positions, button widths or the consent layout.
   const copy = [...(content?.children || [])].filter(element =>
@@ -194,7 +209,7 @@ initMobilePhoneCtaPlacement = function initGroupedPhonePlacement() {
       ? -(parseFloat(content.style.getPropertyValue('--hero-cookie-lift')) || 0) : 0;
     const remainingParentLift = Math.min(0, parentTarget - parentOffset);
     const maxLift = Math.max(0, Math.floor(
-      naturalTop + window.scrollY + remainingParentLift - headerBottom - 8));
+      naturalTop + window.scrollY + remainingParentLift - headerBottom - heroHeaderClearance(hero)));
     setCopyLift(Math.max(0, Math.min(required, maxLift)));
   }
   // State belongs to each complete group, never to an individual button.
