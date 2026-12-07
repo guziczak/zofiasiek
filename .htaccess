@@ -43,35 +43,32 @@ ErrorDocument 404 /404.html
   RewriteCond %{QUERY_STRING} ^page_id=2267$
   RewriteRule ^$ https://zofiasiek.pl/ [R=301,L,QSD]
 
-  # Keep one canonical host and preserve the requested path and query string.
-  RewriteCond %{HTTP_HOST} ^www\.zofiasiek\.pl$ [NC]
-  RewriteRule ^ https://zofiasiek.pl%{REQUEST_URI} [R=301,L,NE]
-
   # Consolidated byte-identical image files. Keep legacy URLs working for
   # search engines, external links and visitors with an older cached page.
-  RewriteRule ^img/realizacje/dama-z-lasiczka-leonardo-da-vinci\.jpg$ /img/kopie/dama-z-gronostajem-leonardo-da-vinci/00.jpg [R=301,L,NE]
-  RewriteRule ^img/realizacje/dziewczyna-z-perla\.jpg$ /img/kopie/dziewczyna-z-perla-johannes-vermeer/00.jpg [R=301,L,NE]
-  RewriteRule ^img/realizacje/krzyk-edward-munch\.jpg$ /img/kopie/krzyk-edvard-munch/04.jpg [R=301,L,NE]
-  RewriteRule ^img/realizacje/matka-boska-wspomozenia-wiernych-cranach\.jpg$ /img/kopie/matka-boska-wspomozenia-wiernych-lucas-cranach/00.jpg [R=301,L,NE]
-  RewriteRule ^img/realizacje/paysage-de-juan-les-pins-pablo-picasso\.jpg$ /img/kopie/pablo-picasso-pejzaz-z-lodkami/02.jpg [R=301,L,NE]
-  RewriteRule ^img/realizacje/pocalunek-gustav-klimt\.jpg$ /img/kopie/pocalunek-gustav-klimt/00.jpg [R=301,L,NE]
-  RewriteRule ^img/realizacje/portret-malzonkow-arnolfinich-jan-van-eyck\.jpg$ /img/kopie/portret-malzonkow-arnolfinich-jan-van-eyck/00.jpg [R=301,L,NE]
-  RewriteRule ^img/realizacje/szal-uniesien-wladyslaw-podkowinski\.jpg$ /img/kopie/szal-uniesien-wladyslaw-podkowinski/00.jpg [R=301,L,NE]
-  RewriteRule ^img/kopie/paysage-de-juan-les-pins-pablo-picasso/00\.jpg$ /img/kopie/pablo-picasso-pejzaz-z-lodkami/02.jpg [R=301,L,NE]
-  RewriteRule ^img/kopie/paysage-de-juan-les-pins-pablo-picasso/01\.jpg$ /img/kopie/pablo-picasso-pejzaz-z-lodkami/03.jpg [R=301,L,NE]
-  RewriteRule ^img/kopie/paysage-de-juan-les-pins-pablo-picasso/03\.jpg$ /img/kopie/pablo-picasso-pejzaz-z-lodkami/05.jpg [R=301,L,NE]
-  RewriteRule ^img/kopie/pablo-picasso-pejzaz-z-lodkami/04\.jpg$ /img/kopie/pablo-picasso-pejzaz-z-lodkami/03.jpg [R=301,L,NE]
+  RewriteRule ^img/realizacje/dama-z-lasiczka-leonardo-da-vinci\.jpg$ https://zofiasiek.pl/img/kopie/dama-z-gronostajem-leonardo-da-vinci/00.jpg [R=301,L,NE]
+  RewriteRule ^img/realizacje/dziewczyna-z-perla\.jpg$ https://zofiasiek.pl/img/kopie/dziewczyna-z-perla-johannes-vermeer/00.jpg [R=301,L,NE]
+  RewriteRule ^img/realizacje/krzyk-edward-munch\.jpg$ https://zofiasiek.pl/img/kopie/krzyk-edvard-munch/04.jpg [R=301,L,NE]
+  RewriteRule ^img/realizacje/matka-boska-wspomozenia-wiernych-cranach\.jpg$ https://zofiasiek.pl/img/kopie/matka-boska-wspomozenia-wiernych-lucas-cranach/00.jpg [R=301,L,NE]
+  RewriteRule ^img/realizacje/paysage-de-juan-les-pins-pablo-picasso\.jpg$ https://zofiasiek.pl/img/kopie/pablo-picasso-pejzaz-z-lodkami/02.jpg [R=301,L,NE]
+  RewriteRule ^img/realizacje/pocalunek-gustav-klimt\.jpg$ https://zofiasiek.pl/img/kopie/pocalunek-gustav-klimt/00.jpg [R=301,L,NE]
+  RewriteRule ^img/realizacje/portret-malzonkow-arnolfinich-jan-van-eyck\.jpg$ https://zofiasiek.pl/img/kopie/portret-malzonkow-arnolfinich-jan-van-eyck/00.jpg [R=301,L,NE]
+  RewriteRule ^img/realizacje/szal-uniesien-wladyslaw-podkowinski\.jpg$ https://zofiasiek.pl/img/kopie/szal-uniesien-wladyslaw-podkowinski/00.jpg [R=301,L,NE]
+  RewriteRule ^img/kopie/paysage-de-juan-les-pins-pablo-picasso/00\.jpg$ https://zofiasiek.pl/img/kopie/pablo-picasso-pejzaz-z-lodkami/02.jpg [R=301,L,NE]
+  RewriteRule ^img/kopie/paysage-de-juan-les-pins-pablo-picasso/01\.jpg$ https://zofiasiek.pl/img/kopie/pablo-picasso-pejzaz-z-lodkami/03.jpg [R=301,L,NE]
+  RewriteRule ^img/kopie/paysage-de-juan-les-pins-pablo-picasso/03\.jpg$ https://zofiasiek.pl/img/kopie/pablo-picasso-pejzaz-z-lodkami/05.jpg [R=301,L,NE]
+  RewriteRule ^img/kopie/pablo-picasso-pejzaz-z-lodkami/04\.jpg$ https://zofiasiek.pl/img/kopie/pablo-picasso-pejzaz-z-lodkami/03.jpg [R=301,L,NE]
 
-  # Keep the WordPress administration and service endpoints available.
-  RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json|wp-login\.php|wp-cron\.php|xmlrpc\.php) - [L]
-
-  # Known pages moved from the previous WordPress website.
+  # Former WordPress pages and their root-level .html aliases.
   RewriteRule ^konserwacja-zabytkow-i-dziel-sztuki(?:/index\.html)?/?$ https://zofiasiek.pl/konserwacja/ [R=301,L,NE]
   RewriteRule ^konserwacja-obrazu(?:/index\.html)?/?$ https://zofiasiek.pl/konserwacja/ [R=301,L,NE]
   RewriteRule ^konserwacja-obrazu/feed(?:/index\.html)?/?$ https://zofiasiek.pl/konserwacja/ [R=301,L,NE]
   RewriteRule ^stol-dublazowy(?:/index\.html)?/?$ https://zofiasiek.pl/konserwacja/ [R=301,L,NE]
   RewriteRule ^portret-malzonkow-arnolfinich-jana-van-eycka(?:/index\.html)?/?$ https://zofiasiek.pl/kopie-obrazow/portret-malzonkow-arnolfinich/ [R=301,L,NE]
   RewriteRule ^vermeer-dziewczyna-z-perla(?:/index\.html)?/?$ https://zofiasiek.pl/kopie-obrazow/dziewczyna-z-perla/ [R=301,L,NE]
+
+  RewriteRule ^(?:konserwacja-zabytkow-i-dziel-sztuki|konserwacja-obrazu|stol-dublazowy)\.html$ https://zofiasiek.pl/konserwacja/ [R=301,L,NE]
+  RewriteRule ^portret-malzonkow-arnolfinich-jana-van-eycka\.html$ https://zofiasiek.pl/kopie-obrazow/portret-malzonkow-arnolfinich/ [R=301,L,NE]
+  RewriteRule ^vermeer-dziewczyna-z-perla\.html$ https://zofiasiek.pl/kopie-obrazow/dziewczyna-z-perla/ [R=301,L,NE]
 
   # Painting detail URLs localized after the first multilingual release.
   RewriteRule ^en/painting-copies/dama-z-gronostajem(?:/index\.html)?/?$ https://zofiasiek.pl/en/painting-copies/lady-with-an-ermine/ [R=301,L,NE]
@@ -101,11 +98,19 @@ ErrorDocument 404 /404.html
   RewriteRule ^de/gemaeldekopien/szal-uniesien-podkowinski(?:/index\.html)?/?$ https://zofiasiek.pl/de/gemaeldekopien/ekstase-podkowinski/ [R=301,L,NE]
   RewriteRule ^de/gemaeldekopien/widok-na-kopiec-kosciuszki-wyspianski(?:/index\.html)?/?$ https://zofiasiek.pl/de/gemaeldekopien/blick-auf-den-kosciuszko-huegel-wyspianski/ [R=301,L,NE]
 
-  # Normalise explicit root index.html and root-level flat .html URLs.
-  RewriteRule ^index\.html$ / [R=301,L]
-  RewriteCond %{REQUEST_URI} !^/404\.html$
-  RewriteCond %{REQUEST_URI} ^/([^/]+)\.html$
-  RewriteRule ^ /%1/ [R=301,L]
+  # Only redirect a client request for index.html, not an internal DirectoryIndex lookup.
+  RewriteCond %{THE_REQUEST} "\s/+[^/?\s]+\.html[?\s]"
+  RewriteRule ^index\.html$ https://zofiasiek.pl/ [R=301,L]
+
+  # Normalise flat root URLs, preserving WordPress service paths and the error document.
+  RewriteCond %{REQUEST_URI} !^/(?:404\.html$|wp-admin|wp-includes|wp-content|wp-json|wp-login\.php|wp-cron\.php|xmlrpc\.php)
+  RewriteCond %{THE_REQUEST} "\s/+([^/?\s]+)\.html[?\s]"
+  RewriteRule ^[^/]+\.html$ https://zofiasiek.pl/%1/ [R=301,L,NE]
+
+  # Apply the host fallback after path redirects so legacy www URLs take one hop.
+  RewriteCond %{HTTP_HOST} ^www\.zofiasiek\.pl(?::[0-9]+)?$ [NC]
+  RewriteCond %{THE_REQUEST} "\s(?:https?://[^/?\s]+)?(/[^?\s]*)"
+  RewriteRule ^ https://zofiasiek.pl%1 [R=301,L,NE]
 </IfModule>
 
 DirectoryIndex index.html index.php
