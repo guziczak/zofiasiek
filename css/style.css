@@ -1871,6 +1871,28 @@ body.privacy-dialog-open {
 }
 
 /* ----- 23. Map ----- */
+.contact-map {
+  position: relative;
+  display: grid;
+  gap: .5rem;
+  margin-top: var(--space-xl);
+}
+
+.map-directions {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem .85rem;
+  border: 1px solid currentColor;
+  border-radius: var(--border-radius);
+  background: var(--color-surface);
+  color: var(--color-accent-dark);
+  font-weight: 700;
+}
+
+.map-directions:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
 .map-container {
   --map-ratio: 11 / 4;
   position: relative;
@@ -1880,7 +1902,6 @@ body.privacy-dialog-open {
   border-radius: var(--border-radius);
   overflow: hidden;
   border: 1px solid var(--color-border);
-  margin-top: var(--space-xl);
 }
 
 .map-container iframe {
@@ -1976,6 +1997,13 @@ body.privacy-dialog-open {
 .map-placeholder__desktop { display: none; }
 
 @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .contact-map:has(.map-preview) .map-directions {
+    position: absolute;
+    inset-block-start: .75rem;
+    inset-inline-end: .75rem;
+    z-index: 3;
+  }
+
   .map-caption {
     grid-area: 1 / 1;
     z-index: 1;
