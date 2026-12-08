@@ -30,7 +30,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="../../img/favicon-rosette-v2.svg?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="../../img/apple-touch-icon-rosette-v2.png?v=3">
   <script>try{var t=localStorage.getItem('zofiasiek-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="../../css/style.css?v=20261208map">
+  <link rel="stylesheet" href="../../css/style.css?v=20261208map4">
 
   <script type="application/ld+json">
   {
@@ -120,6 +120,7 @@
             <div>
               <p class="contact-info__label">Adresse</p>
               <p class="contact-info__value">Siedlec 3<br>32-065 Krzeszowice, Polen<br>Kraków · Krzeszowice · Małopolska</p>
+              <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Siedlec+3%2C+32-065+Krzeszowice%2C+Polska&amp;destination_place_id=ChIJK-5dgyn3FkcRWT9VxU1_Rtg" target="_blank" rel="noopener noreferrer" aria-label="Route planen zum Atelier mit Google Maps — öffnet sich in einem neuen Tab">Route planen ↗</a>
             </div>
           </div>
 
@@ -191,15 +192,20 @@
 
       <!-- Map -->
       <div class="map-container reveal" data-map="https://maps.google.com/maps?q=Pracownia%20Konserwatorsko-Artystyczna%20Zofia%20Siek-Mlicka%2C%20Siedlec%203%2C%2032-065%20Krzeszowice&hl=de&z=16&output=embed">
-        <button type="button" class="map-placeholder" data-load-map aria-label="Interaktive Google-Karte anzeigen — erfordert Cookie-Einwilligung">
+        <div class="map-preview">
           <picture>
-            <source media="(max-width: 768px)" srcset="../../img/mapa-kontakt-mobile.png">
-            <img src="../../img/mapa-kontakt.png" alt="Karte — Pracownia Konserwatorsko-Artystyczna Zofia Siek-Mlicka, Siedlec 3, 32-065 Krzeszowice, Polen" loading="lazy" width="1920" height="720">
+            <source media="(max-width: 768px)" srcset="../../img/siedlec-dojazd-mobile.svg?v=2" width="380" height="270">
+            <img src="../../img/siedlec-dojazd.svg?v=2" alt="Karte — Pracownia Konserwatorsko-Artystyczna Zofia Siek-Mlicka, Siedlec 3, 32-065 Krzeszowice, Polen" loading="lazy" width="1100" height="400">
           </picture>
-          <span class="map-placeholder__cover" aria-hidden="true">
-            <span class="map-placeholder__hint">In Google Maps ansehen</span>
-          </span>
-        </button>
+        </div>
+        <a class="map-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+        <div class="map-caption">
+          <p class="map-address"><strong>Siedlec 3</strong><span>32-065 Krzeszowice</span></p>
+          <button type="button" class="map-placeholder" data-load-map aria-haspopup="dialog">
+            <span class="map-placeholder__mobile">Google Maps aktivieren</span>
+            <span class="map-placeholder__desktop">Klicken, um Google Maps zu aktivieren</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -284,6 +290,6 @@
       } catch (e) {}
     })();
   </script>
-  <script src="../../js/main.js?v=20261129fullcopy"></script>
+  <script src="../../js/main.js?v=20261208map2"></script>
 </body>
 </html>

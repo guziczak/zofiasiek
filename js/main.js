@@ -27,7 +27,6 @@ const STR = (function () {
           message: 'Dzień dobry,\n\nchcę zapytać o wykonanie kopii obrazu.\n\nTytuł lub autor oryginału:\nPreferowany format:\n'
         }
       },
-      mapNeedConsent: 'Aby wyświetlić interaktywną mapę Google, włącz kategorię „Mapa Google” w ustawieniach prywatności.',
       privacyUrl: '/polityka-prywatnosci/',
       learnMore: 'Dowiedz się więcej',
       cookieIntro: 'Używamy niezbędnej pamięci przeglądarki. Możesz osobno zezwolić na Google Analytics 4 i interaktywną Mapę Google.',
@@ -90,7 +89,6 @@ const STR = (function () {
           message: 'Hello,\n\nI would like to ask about commissioning a hand-painted copy.\n\nOriginal title or artist:\nPreferred size:\n'
         }
       },
-      mapNeedConsent: 'To display the interactive Google map, enable “Google Maps” in the privacy settings.',
       privacyUrl: '/en/privacy-policy/',
       learnMore: 'Learn more',
       cookieIntro: 'We use essential browser storage. You can separately allow Google Analytics 4 and the interactive Google Map.',
@@ -153,7 +151,6 @@ const STR = (function () {
           message: 'Guten Tag,\n\nich möchte mich nach der Anfertigung einer Gemäldekopie erkundigen.\n\nTitel oder Künstler des Originals:\nGewünschtes Format:\n'
         }
       },
-      mapNeedConsent: 'Um die interaktive Google-Karte anzuzeigen, aktivieren Sie „Google Maps” in den Datenschutzeinstellungen.',
       privacyUrl: '/de/datenschutz/',
       learnMore: 'Mehr erfahren',
       cookieIntro: 'Wir verwenden notwendige Browser-Speicherfunktionen. Sie können Google Analytics 4 und die interaktive Google-Karte getrennt zulassen.',
@@ -1002,8 +999,13 @@ function createPrivacyDialog() {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
     document.body.classList.remove('privacy-dialog-open');
-    if (privacyDialogReturnFocus instanceof HTMLElement) privacyDialogReturnFocus.focus();
+    dialog.querySelector('.privacy-option--highlighted')?.classList.remove('privacy-option--highlighted');
+    if (privacyDialogReturnFocus?.isConnected) privacyDialogReturnFocus.focus({ preventScroll: true });
+    else if (privacyDialogReturnFocus?.matches('[data-load-map]')) {
+      document.querySelector('.map-container iframe')?.focus({ preventScroll: true });
+    }
     privacyDialogReturnFocus = null;
   });
 }
@@ -1034,9 +1036,22 @@ function openPrivacySettings(focusCategory, trigger) {
   document.body.classList.add('privacy-dialog-open');
   if (!privacyDialog.open) privacyDialog.showModal();
 
-  const target = focusCategory === 'maps' ? mapsInput :
-    (focusCategory === 'analytics' ? analyticsInput : analyticsInput);
-  setTimeout(() => target?.focus(), 0);
+  const panel = privacyDialog.querySelector('[data-privacy-form]');
+  const mapOption = mapsInput?.closest('.privacy-option');
+  const fromMap = focusCategory === 'maps';
+  mapOption?.classList.toggle('privacy-option--highlighted', fromMap);
+  if (!fromMap || !mapOption) {
+    panel.scrollTop = 0;
+    privacyDialog.querySelector('.privacy-dialog__close')?.focus({ preventScroll: true });
+    return;
+  }
+
+  mapsInput.focus({ preventScroll: true });
+  const card = mapOption.getBoundingClientRect();
+  const viewport = panel.getBoundingClientRect();
+  if (card.top < viewport.top || card.bottom > viewport.bottom) {
+    panel.scrollTop += card.top - viewport.top - Math.max(0, (panel.clientHeight - card.height) / 2);
+  }
 }
 
 function readPrivacyConsent() {
@@ -1421,7 +1436,7 @@ function prefillContactForm(form) {
 
 /* ----- Mapa kontaktowa (mapa Google dopiero po osobnej zgodzie) -----
    Domyślnie statyczny obrazek img/mapa-kontakt.png (z naszego hostingu — zero Google,
-   zero cookies) — pełnoprawna, czysta mapa. Na hover/focus przyciemnia się (scrim).
+   zero cookies).
    Klik w mapę bez zgody otwiera ustawienia bez zaznaczania zgody za użytkownika. */
 function initContactMap() {
   const holder = document.querySelector('.map-container[data-map]');
@@ -1432,20 +1447,8 @@ function initContactMap() {
     return;
   }
   const placeholder = holder.querySelector('[data-load-map]');
-  const coarse = window.matchMedia('(hover: none)'); // ekran dotykowy (bez kursora)
-
   placeholder?.addEventListener('click', (event) => {
-    showToast(STR.mapNeedConsent, 'info');
-    // Mobile: tap pokazuje scrim + podpowiedź (na desktopie robi to :hover)
-    if (coarse.matches) placeholder.classList.add('is-revealed');
     openPrivacySettings('maps', event.currentTarget);
-  });
-
-  // Mobile: tap poza mapą chowa scrim + podpowiedź; ponowny tap w mapę znów je pokaże
-  document.addEventListener('click', (e) => {
-    if (placeholder && !placeholder.contains(e.target)) {
-      placeholder.classList.remove('is-revealed');
-    }
   });
 }
 
