@@ -47,6 +47,8 @@
   --color-texture-base: #e8dccb;
   --texture-scrim: rgba(251, 248, 242, 0.5);
   --logo-filter-solid: none;
+  --contact-map-filter: none;
+  --contact-map-dark-filter: invert(.92) hue-rotate(180deg) brightness(.97) saturate(.85) contrast(.94);
   /* Obramowanie pól formularza — osobno od dekoracyjnego --color-border, bo
      podlega progowi 3:1 (WCAG 1.4.11). W jasnym motywie zostawione bez zmian,
      żeby ten pakiet nie przemalował wyglądu formularza: dziś daje 1,16:1 na
@@ -1861,6 +1863,13 @@ body.privacy-dialog-open {
   width: 100%;
   height: 100%;
   border: 0;
+  color-scheme: only light;
+  background: white;
+}
+
+.map-container iframe,
+.map-placeholder img {
+  filter: var(--contact-map-filter);
 }
 
 /* Statyczny podgląd mapy = klikalny przycisk. W spoczynku czysta mapa;
@@ -3661,6 +3670,7 @@ body.search-open {
     --color-texture-base: #14110d;
     --texture-scrim: rgba(20, 17, 12, 0.88);
     --logo-filter-solid: brightness(0) invert(1);
+    --contact-map-filter: var(--contact-map-dark-filter);
     --artwork-mat: #e8dccb;
     --artwork-mat-pad: 4px;
     --gallery-gap: calc(var(--space-md) + var(--artwork-mat-pad) + var(--artwork-mat-pad));
@@ -3692,6 +3702,7 @@ body.search-open {
   --color-texture-base: #14110d;
   --texture-scrim: rgba(20, 17, 12, 0.88);
   --logo-filter-solid: brightness(0) invert(1);
+  --contact-map-filter: var(--contact-map-dark-filter);
   --artwork-mat: #e8dccb;
   --artwork-mat-pad: 4px;
   --gallery-gap: calc(var(--space-md) + var(--artwork-mat-pad) + var(--artwork-mat-pad));
