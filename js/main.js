@@ -39,7 +39,7 @@ const STR = (function () {
       essentialDescription: 'Zapamiętują decyzję o prywatności, wybrany motyw i pozycję przewijania. Nie można ich wyłączyć.',
       alwaysActive: 'Zawsze aktywne',
       analyticsTitle: 'Analityka',
-      analyticsDescription: 'Google Analytics 4 (G-VFS072VFK9) pomaga nam zrozumieć, jak używana jest strona. Ładuje się dopiero po Twojej zgodzie.',
+      analyticsDescription: 'Po Twojej zgodzie Google Analytics 4 mierzy korzystanie ze strony bez zapisywania analitycznych plików cookies.',
       mapsTitle: 'Mapa Google',
       mapsDescription: 'Pozwala wyświetlić interaktywną mapę na stronie Kontakt. Bez zgody pozostaje lokalny obraz mapy.',
       saveSettings: 'Zapisz ustawienia',
@@ -101,7 +101,7 @@ const STR = (function () {
       essentialDescription: 'Remembers your privacy decision, the chosen theme and your scroll position. It cannot be disabled.',
       alwaysActive: 'Always active',
       analyticsTitle: 'Analytics',
-      analyticsDescription: 'Google Analytics 4 (G-VFS072VFK9) helps us understand how the website is used. It loads only after you consent.',
+      analyticsDescription: 'With your consent, Google Analytics 4 measures how the site is used without setting analytics cookies.',
       mapsTitle: 'Google Maps',
       mapsDescription: 'Displays the interactive map on the Contact page. Without consent, a locally hosted map image remains visible.',
       saveSettings: 'Save settings',
@@ -163,7 +163,7 @@ const STR = (function () {
       essentialDescription: 'Speichert Ihre Datenschutzentscheidung, das gewählte Design und die Scrollposition. Diese Funktion kann nicht deaktiviert werden.',
       alwaysActive: 'Immer aktiv',
       analyticsTitle: 'Analyse',
-      analyticsDescription: 'Google Analytics 4 (G-VFS072VFK9) hilft uns zu verstehen, wie die Website genutzt wird. Der Dienst lädt erst nach Ihrer Einwilligung.',
+      analyticsDescription: 'Mit Ihrer Einwilligung misst Google Analytics 4 die Nutzung der Website, ohne Analyse-Cookies zu setzen.',
       mapsTitle: 'Google Maps',
       mapsDescription: 'Zeigt die interaktive Karte auf der Kontaktseite. Ohne Einwilligung bleibt ein lokal gespeichertes Kartenbild sichtbar.',
       saveSettings: 'Einstellungen speichern',
@@ -200,13 +200,15 @@ const STR = (function () {
 const SITE_LANG = (document.documentElement.lang || 'pl').slice(0, 2);
 
 /* ----- Prywatność i Google Analytics 4 -----
-   Basic Consent Mode: przed zgodą nie pobieramy gtag.js i nie wysyłamy
-   żadnych żądań do Google. Stary klucz „cookies-accepted” dotyczył wyłącznie
-   Map Google, dlatego nie jest migrowany na zgodę analityczną. */
+   Zgoda na pomiar pozwala wczytać tag, ale nie włącza pamięci analitycznej.
+   Zgoda na Mapy Google jest niezależna. */
 const GA_MEASUREMENT_ID = 'G-VFS072VFK9';
 const PRIVACY_CONSENT_KEY = 'zofiasiek-privacy-consent-v2';
 const PRIVACY_CONSENT_VERSION = 2;
 const GA_ALLOWED_HOSTS = new Set(['zofiasiek.pl', 'www.zofiasiek.pl']);
+
+// Starsze wersje GA4 zapisywały cookies także u osób z nadal ważną zgodą.
+clearGoogleAnalyticsCookies();
 
 window.dataLayer = window.dataLayer || [];
 window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -1086,12 +1088,14 @@ function savePrivacyConsent(selection, announce = false) {
 
   const analyticsRevoked = previous?.analytics && !next.analytics;
   const mapsRevoked = previous?.maps && !next.maps;
-  if (analyticsRevoked) clearGoogleAnalyticsCookies();
+  if (analyticsRevoked) {
+    window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+    clearGoogleAnalyticsCookies();
+  }
 
   // Przeładowanie usuwa już załadowany skrypt GA lub iframe mapy z dokumentu.
   // Po starcie nowej strony odrzucone usługi nie są w ogóle pobierane.
   if (analyticsRevoked || mapsRevoked) {
-    applyPrivacyConsent(next);
     window.location.reload();
     return;
   }
@@ -1101,13 +1105,6 @@ function savePrivacyConsent(selection, announce = false) {
 }
 
 function applyPrivacyConsent(consent) {
-  window.gtag('consent', 'update', {
-    analytics_storage: consent.analytics ? 'granted' : 'denied',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied'
-  });
-
   if (consent.analytics) loadGoogleAnalytics();
   if (consent.maps) {
     const holder = document.querySelector('.map-container[data-map]');
@@ -1265,20 +1262,21 @@ function initAnalyticsEvents() {
 }
 
 function clearGoogleAnalyticsCookies() {
-  const names = document.cookie.split(';')
-    .map((item) => item.split('=')[0].trim())
-    .filter((name) => /^(_ga|_gid|_gat|_gac_)/.test(name));
-  if (!names.length) return;
-
   const host = window.location.hostname;
-  const rootDomain = host.split('.').slice(-2).join('.');
-  const domains = ['', host, `.${host}`, rootDomain, `.${rootDomain}`];
-  names.forEach((name) => {
-    [...new Set(domains)].forEach((domain) => {
-      const domainPart = domain ? `; domain=${domain}` : '';
-      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domainPart}; SameSite=Lax`;
-    });
-  });
+  if (!GA_ALLOWED_HOSTS.has(host)) return;
+  try {
+    const names = document.cookie.split(';').map(item => item.split('=')[0].trim());
+    for (const name of new Set(names)) {
+      if (!/^_(?:ga|gid|gat|gac)(?:_[a-zA-Z0-9_-]+)?$/.test(name)) continue;
+      const expired = `${name}=; Max-Age=0; Path=/; SameSite=Lax`;
+      document.cookie = expired;
+      for (const domain of new Set([host, 'zofiasiek.pl'])) {
+        document.cookie = `${expired}; Domain=${domain}`;
+      }
+    }
+  } catch {
+    // Przeglądarka może całkowicie blokować dostęp do cookies.
+  }
 }
 
 /* ----- Scroll to Top ----- */
