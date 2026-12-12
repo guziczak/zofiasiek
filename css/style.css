@@ -3240,6 +3240,31 @@ body {
   padding-bottom: var(--space-2xl);
 }
 
+.page-header--copies {
+  background-image: url('../img/banners/kopie-obrazow.jpg');
+  background-position: center 45%;
+}
+
+.page-header--studio {
+  background-image: url('../img/omnie/pracownia-w-siedlcu.jpg');
+  background-position: center 45%;
+}
+
+.page-header--contact {
+  background-image: url('../img/banners/kontakt.jpg');
+  background-position: center 45%;
+}
+
+.page-header--conservation {
+  background-image: url('../img/banners/konserwacja.jpg');
+  background-position: center 42%;
+}
+
+.page-header--about {
+  background-image: url('../img/banners/o-mnie.jpg');
+  background-position: center 38%;
+}
+
 .page-header--image::after {
   content: '';
   position: absolute;

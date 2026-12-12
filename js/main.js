@@ -1457,7 +1457,7 @@ function loadMap(holder) {
   iframe.src = holder.dataset.map;
   iframe.loading = 'lazy';
   iframe.title = STR.mapTitle;
-  iframe.referrerPolicy = 'no-referrer-when-downgrade';
+  iframe.referrerPolicy = 'no-referrer';
   iframe.setAttribute('allowfullscreen', '');
   holder.innerHTML = '';
   holder.appendChild(iframe);
