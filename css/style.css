@@ -1916,7 +1916,7 @@ body.privacy-dialog-open {
 }
 
 .map-preview {
-  --map-night-art: url('../img/siedlec-dojazd.svg?v=2#night');
+  --map-night-art: url('../img/siedlec-dojazd.svg?v=3#night');
   position: relative;
   grid-area: 1 / 1;
   aspect-ratio: var(--map-ratio);
@@ -2043,7 +2043,7 @@ body.privacy-dialog-open {
 
 @media (max-width: 768px) {
   .map-container { --map-ratio: 38 / 27; }
-  .map-preview { --map-night-art: url('../img/siedlec-dojazd-mobile.svg?v=2#night'); }
+  .map-preview { --map-night-art: url('../img/siedlec-dojazd-mobile.svg?v=3#night'); }
   .map-credit { justify-self: start; }
 }
 
