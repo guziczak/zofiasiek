@@ -1878,10 +1878,16 @@ body.privacy-dialog-open {
   margin-top: var(--space-xl);
 }
 
-.map-directions {
-  justify-self: end;
+.directions-link {
   display: inline-flex;
   align-items: center;
+  gap: .3em;
+}
+
+.directions-link svg { flex: none; }
+
+.map-directions {
+  justify-self: end;
   min-height: 44px;
   padding: .45rem .85rem;
   border: 1px solid currentColor;
