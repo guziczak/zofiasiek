@@ -101,19 +101,20 @@
       </ul>
 
       <h2>6. Cookies, Browserspeicher und optionale Dienste</h2>
-      <p>Die Website verwendet technisch erforderlichen lokalen Speicher und Sitzungsspeicher, um Datenschutzeinstellungen und die Scrollposition zu speichern. Optionale Dienste — Google Analytics 4 und die interaktive Google-Karte — bleiben deaktiviert, bis Sie jeweils gesondert einwilligen. Ohne Einwilligung bleiben die Inhalte der Website zugänglich.</p>
-      <p><strong>Kategorien:</strong></p>
+      <p>Google Analytics 4 und die interaktive Google-Karte sind standardmäßig deaktiviert. Sie entscheiden für jeden Dienst einzeln, ob Sie ihn aktivieren möchten. Auch ohne Einwilligung stehen Ihnen alle Inhalte der Website zur Verfügung.</p>
       <ul style="list-style: disc; padding-left: var(--space-lg); margin-bottom: var(--space-md); color: var(--color-muted);">
-        <li><strong>Notwendig</strong> — speichert die Datenschutzentscheidung und unterstützt grundlegende Website-Funktionen; diese Kategorie kann nicht deaktiviert werden.</li>
-        <li><strong>Analyse (optional)</strong> — Google Analytics 4, das erst nach Ihrer Einwilligung zur Erstellung von Besuchsstatistiken aktiviert wird.</li>
+        <li><strong>Notwendig</strong> — im lokalen Speicher Ihres Browsers speichern wir Ihre Datenschutzeinstellungen und das gewählte Design, im Sitzungsspeicher Ihre Scrollposition. Wenn sich Ihre Einstellungen nicht speichern lassen, kann die Website für höchstens ein Jahr ein technisch notwendiges eigenes Cookie setzen. Es speichert lediglich, welche Dienste deaktiviert sind. Blockiert der Browser auch dieses Cookie, kann Ihre Auswahl im Sitzungsspeicher des Tabs gespeichert werden.</li>
+        <li><strong>Analyse (optional)</strong> — mit Ihrer Einwilligung verwendet Google Analytics 4 Cookies, um Besuchsstatistiken zu erstellen.</li>
         <li><strong>Google Maps (optional)</strong> — die interaktive Karte auf der Kontaktseite. Bis zur Einwilligung wird ein lokal gespeichertes Kartenbild ohne Verbindung zu Google angezeigt. Nach der Aktivierung kann Google unter anderem die IP-Adresse sowie technische Browser- und Geräteinformationen erhalten und Informationen auf dem Gerät speichern oder auslesen.</li>
       </ul>
-      <p>Ihre Auswahl können Sie jederzeit über die Schaltfläche <strong>Datenschutzeinstellungen</strong> in der Fußzeile ändern. Nach dem Widerruf Ihrer Einwilligung wird der jeweilige Dienst nicht mehr geladen.</p>
+      <p>Sie können Ihre Auswahl jederzeit ändern. Öffnen Sie in der Fußzeile die <strong>Datenschutzeinstellungen</strong>, entfernen Sie das Häkchen beim gewünschten Dienst und wählen Sie <strong>Einstellungen speichern</strong>. Die Website lädt diesen Dienst dann nicht mehr.</p>
 
       <h2>7. Google Analytics 4</h2>
-      <p>Erst wenn Sie in die Analyse einwilligen, lädt die Website Google Analytics 4 (Mess-ID <strong>G-VFS072VFK9</strong>) und übermittelt Messdaten an Google. Anhand der Statistiken sehen wir, welche Inhalte beliebt sind, und können die Website verbessern. Auch mit Ihrer Einwilligung setzt Google Analytics auf dieser Website keine Analyse-Cookies und liest auch keine aus.</p>
-      <p>Bei einem erneuten Besuch kann Ihr Browser ältere Google-Analytics-Cookies (z. B. <code>_ga</code>) mit der ersten Anfrage an unseren Webserver senden. Sobald die Seite geladen wird, löscht sie alle diese Cookies, auf die sie zugreifen kann.</p>
+      <p>Erst wenn Sie der Analyse mit Cookies zustimmen, lädt die Website Google Analytics 4 (Mess-ID <strong>G-VFS072VFK9</strong>) und übermittelt Messdaten an Google. Wenn Sie zuvor einer Analyse ohne Cookies zugestimmt haben, bleibt die Analyse bis zu Ihrer erneuten Einwilligung deaktiviert.</p>
+      <p>Anhand der Statistiken sehen wir, welche Inhalte beliebt sind, und können die Website verbessern. Google Analytics setzt und liest Cookies auf der Domain dieser Website. Das Cookie <code>_ga</code> dient dazu, Nutzer voneinander zu unterscheiden. Das Cookie <code>_ga_VFS072VFK9</code> speichert den aktuellen Sitzungsstatus. <a href="https://support.google.com/analytics/answer/11397207?hl=de" target="_blank" rel="noopener noreferrer">Beide Cookies sind standardmäßig zwei Jahre gültig</a>. Bei weiteren Besuchen kann sich diese Frist erneuern. Ihr Browser kann sie verkürzen.</p>
       <p>Die Messdaten können Informationen zu besuchten Seiten, Interaktionen, Zugriffsquelle, ungefährem Standort, Browser und Gerät umfassen. Google erhält außerdem die IP-Adresse, die zum Verbindungsaufbau erforderlich ist.</p>
+      <p>Wenn Ihr Browser diese Cookies mit einer Anfrage sendet, erhält der Server unseres Hostinganbieters (Caddy) die Cookie-Werte. Das kann bei einem erneuten Besuch schon mit der ersten Anfrage geschehen. Vor der Weiterleitung an den Nginx-Server entfernt Caddy die Kopfzeile <code>Cookie</code> aus der Anfrage. Die regulären Zugriffsprotokolle beider Server enthalten keine Cookie-Werte.</p>
+      <p>Wenn Sie Ihre Einwilligung zur <strong>Analyse</strong> wie in Abschnitt 6 beschrieben widerrufen, beendet die Website die Messungen und löscht die Google-Analytics-Cookies, auf die sie zugreifen kann. Der Widerruf führt nicht automatisch zur Löschung der bereits an Google übermittelten Daten.</p>
       <p>Anbieter ist Google Ireland Limited. Grundlage der Aktivierung ist Ihre Einwilligung. Google kann Daten unter den in der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google-Datenschutzerklärung</a> und den Informationen zur <a href="https://policies.google.com/technologies/partner-sites?hl=de" target="_blank" rel="noopener noreferrer">Datennutzung auf Partner-Websites</a> beschriebenen Schutzmaßnahmen auch außerhalb des Europäischen Wirtschaftsraums verarbeiten.</p>
 
       <h2>8. Datensicherheit</h2>
@@ -181,7 +182,7 @@
   <!-- Cookie Consent -->
   <div class="cookie-banner" role="dialog" aria-label="Cookie-Hinweis">
     <div class="cookie-banner__inner">
-      <p class="cookie-banner__text">Wir verwenden notwendige Browser-Speicherfunktionen. Sie können Google Analytics 4 und die interaktive Google-Karte getrennt zulassen. <a href="../datenschutz/">Mehr erfahren</a>.</p>
+      <p class="cookie-banner__text">Wir nutzen den notwendigen Browserspeicher. Mit Ihrer Zustimmung misst Google Analytics 4 Besuche mit Cookies. Google Maps ist separat wählbar. <a href="../datenschutz/">Mehr erfahren</a>.</p>
       <div class="cookie-banner__actions">
         <button class="btn btn--primary btn--small" data-accept>Akzeptieren</button>
         <button class="btn btn--outline btn--small" data-reject style="border-color: var(--color-footer-text); color: var(--color-footer-text);">Nur notwendige</button>
@@ -212,6 +213,6 @@
       } catch (e) {}
     })();
   </script>
-  <script src="../../js/main.js?v=2f12009b3aec"></script>
+  <script src="../../js/main.js?v=5ba17e9bef53"></script>
 </body>
 </html>

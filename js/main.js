@@ -29,7 +29,7 @@ const STR = (function () {
       },
       privacyUrl: '/polityka-prywatnosci/',
       learnMore: 'Dowiedz się więcej',
-      cookieIntro: 'Używamy niezbędnej pamięci przeglądarki. Możesz osobno zezwolić na Google Analytics 4 i interaktywną Mapę Google.',
+      cookieIntro: 'Używamy niezbędnej pamięci przeglądarki. Za Twoją zgodą Google Analytics 4 użyje cookies do pomiaru wizyt. Mapę Google możesz włączyć osobno.',
       acceptAll: 'Akceptuj wszystkie',
       rejectOptional: 'Odrzuć opcjonalne',
       settings: 'Ustawienia',
@@ -39,7 +39,11 @@ const STR = (function () {
       essentialDescription: 'Zapamiętują decyzję o prywatności, wybrany motyw i pozycję przewijania. Nie można ich wyłączyć.',
       alwaysActive: 'Zawsze aktywne',
       analyticsTitle: 'Analityka',
-      analyticsDescription: 'Po Twojej zgodzie Google Analytics 4 mierzy korzystanie ze strony bez zapisywania analitycznych plików cookies.',
+      analyticsDescription: 'Zgadzam się na używanie cookies przez Google Analytics 4 do rozpoznawania przeglądarki i pomiaru wizyt.',
+      renewIntro: 'Wcześniejsza zgoda dotyczyła pomiaru bez cookies. Czy pozwalasz, by Google Analytics 4 używał cookies do rozpoznawania przeglądarki i pomiaru wizyt? Wybór mapy pozostaje bez zmian.',
+      renewAccept: 'Zezwól na cookies GA4',
+      renewReject: 'Odrzuć cookies GA4',
+      settingsFailed: 'Nie udało się zapisać wszystkich ustawień. Sprawdź ustawienia pamięci przeglądarki.',
       mapsTitle: 'Mapa Google',
       mapsDescription: 'Pozwala wyświetlić interaktywną mapę na stronie Kontakt. Bez zgody pozostaje lokalny obraz mapy.',
       saveSettings: 'Zapisz ustawienia',
@@ -91,7 +95,7 @@ const STR = (function () {
       },
       privacyUrl: '/en/privacy-policy/',
       learnMore: 'Learn more',
-      cookieIntro: 'We use essential browser storage. You can separately allow Google Analytics 4 and the interactive Google Map.',
+      cookieIntro: 'We use essential browser storage. With your consent, Google Analytics 4 uses cookies to measure visits. You can enable Google Maps separately.',
       acceptAll: 'Accept all',
       rejectOptional: 'Reject optional',
       settings: 'Settings',
@@ -101,7 +105,11 @@ const STR = (function () {
       essentialDescription: 'Remembers your privacy decision, the chosen theme and your scroll position. It cannot be disabled.',
       alwaysActive: 'Always active',
       analyticsTitle: 'Analytics',
-      analyticsDescription: 'With your consent, Google Analytics 4 measures how the site is used without setting analytics cookies.',
+      analyticsDescription: 'I agree to Google Analytics 4 using cookies to recognise my browser and measure visits.',
+      renewIntro: 'Your previous consent covered measurement without cookies. May Google Analytics 4 use cookies to recognise your browser and measure visits? Your map setting will stay the same.',
+      renewAccept: 'Allow GA4 cookies',
+      renewReject: 'Reject GA4 cookies',
+      settingsFailed: 'Some settings could not be saved. Check your browser’s storage settings.',
       mapsTitle: 'Google Maps',
       mapsDescription: 'Displays the interactive map on the Contact page. Without consent, a locally hosted map image remains visible.',
       saveSettings: 'Save settings',
@@ -153,7 +161,7 @@ const STR = (function () {
       },
       privacyUrl: '/de/datenschutz/',
       learnMore: 'Mehr erfahren',
-      cookieIntro: 'Wir verwenden notwendige Browser-Speicherfunktionen. Sie können Google Analytics 4 und die interaktive Google-Karte getrennt zulassen.',
+      cookieIntro: 'Wir nutzen den notwendigen Browserspeicher. Mit Ihrer Zustimmung misst Google Analytics 4 Besuche mit Cookies. Google Maps ist separat wählbar.',
       acceptAll: 'Alle akzeptieren',
       rejectOptional: 'Optionale Dienste ablehnen',
       settings: 'Einstellungen',
@@ -163,7 +171,11 @@ const STR = (function () {
       essentialDescription: 'Speichert Ihre Datenschutzentscheidung, das gewählte Design und die Scrollposition. Diese Funktion kann nicht deaktiviert werden.',
       alwaysActive: 'Immer aktiv',
       analyticsTitle: 'Analyse',
-      analyticsDescription: 'Mit Ihrer Einwilligung misst Google Analytics 4 die Nutzung der Website, ohne Analyse-Cookies zu setzen.',
+      analyticsDescription: 'Ich willige ein, dass Google Analytics 4 Cookies nutzt, um meinen Browser zu erkennen und Besuche zu messen.',
+      renewIntro: 'Ihre bisherige Einwilligung galt für die Messung ohne Cookies. Darf Google Analytics 4 Cookies nutzen, um Ihren Browser zu erkennen und Besuche zu messen? Ihre Karteneinstellung bleibt unverändert.',
+      renewAccept: 'GA4-Cookies erlauben',
+      renewReject: 'GA4-Cookies ablehnen',
+      settingsFailed: 'Einige Einstellungen konnten nicht gespeichert werden. Prüfen Sie die Speichereinstellungen Ihres Browsers.',
       mapsTitle: 'Google Maps',
       mapsDescription: 'Zeigt die interaktive Karte auf der Kontaktseite. Ohne Einwilligung bleibt ein lokal gespeichertes Kartenbild sichtbar.',
       saveSettings: 'Einstellungen speichern',
@@ -199,16 +211,14 @@ const STR = (function () {
 /* Kod języka strony — wyszukiwarka wybiera po nim gałąź indeksu. */
 const SITE_LANG = (document.documentElement.lang || 'pl').slice(0, 2);
 
-/* ----- Prywatność i Google Analytics 4 -----
-   Zgoda na pomiar pozwala wczytać tag, ale nie włącza pamięci analitycznej.
-   Zgoda na Mapy Google jest niezależna. */
+/* ----- Prywatność i Google Analytics 4 ----- */
 const GA_MEASUREMENT_ID = 'G-VFS072VFK9';
-const PRIVACY_CONSENT_KEY = 'zofiasiek-privacy-consent-v2';
-const PRIVACY_CONSENT_VERSION = 2;
 const GA_ALLOWED_HOSTS = new Set(['zofiasiek.pl', 'www.zofiasiek.pl']);
-
-// Starsze wersje GA4 zapisywały cookies także u osób z nadal ważną zgodą.
-clearGoogleAnalyticsCookies();
+const PRIVACY_CONSENT_KEY = 'zofiasiek-privacy-consent-v3';
+const PRIVACY_PREVIOUS_KEY = 'zofiasiek-privacy-consent-v2';
+const PRIVACY_CONSENT_VERSION = 3;
+const OPT_OUT_KEY = '__Host-siekart-opt-out';
+let privacyChannel = null;
 
 window.dataLayer = window.dataLayer || [];
 window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -220,6 +230,7 @@ window.gtag('consent', 'default', {
 });
 
 let privacyConsent = readPrivacyConsent();
+if (!privacyConsent?.analytics) clearGoogleAnalyticsCookies();
 let privacyBanner = null;
 let privacyDialog = null;
 let privacyDialogReturnFocus = null;
@@ -858,23 +869,30 @@ function initCookieConsent() {
   }
   window.addEventListener('resize', updatePrivacyBannerOffset, { passive: true });
   window.visualViewport?.addEventListener('resize', updatePrivacyBannerOffset, { passive: true });
+  watchPrivacyConsent();
   removeLegacyConsent();
+  // Gdy pamięć znów działa, zastąp stary zapis odmową, zanim blokada wygaśnie.
+  if (readOptOut() && privacyConsent && !privacyConsent.analyticsPending) {
+    const { analytics, maps } = privacyConsent;
+    if (persistDecision({ version: PRIVACY_CONSENT_VERSION, analytics, maps, decidedAt: new Date().toISOString() })) {
+      setOptOut('');
+      privacyChannel?.postMessage('');
+    }
+  }
   renderPrivacyBanner();
   createPrivacyDialog();
   createPrivacySettingsButton();
   // Klasa układu dla pierwszej wizyty jest ustawiana już w <head>.
   // Nie chowamy jej na dwa frame'y, bo iOS kotwiczy wtedy scroll do starego
   // wycentrowanego hero i po odświeżeniu przesuwa tytuł pod fixed header.
-  setPrivacyBannerVisible(!privacyConsent);
-  window.addEventListener('storage', (event) => {
-    if (event.key === PRIVACY_CONSENT_KEY) window.location.reload();
-  });
+  const renewing = privacyConsent?.analyticsPending === true;
+  setPrivacyBannerVisible(!privacyConsent || renewing);
 
   banner.querySelector('[data-consent-accept-all]')?.addEventListener('click', () => {
-    savePrivacyConsent({ analytics: true, maps: true });
+    savePrivacyConsent({ analytics: true, maps: renewing ? privacyConsent.maps : true });
   });
   banner.querySelector('[data-consent-reject]')?.addEventListener('click', () => {
-    savePrivacyConsent({ analytics: false, maps: false });
+    savePrivacyConsent({ analytics: false, maps: renewing ? privacyConsent.maps : false });
   });
   banner.querySelector('[data-consent-settings]')?.addEventListener('click', (event) => {
     openPrivacySettings(null, event.currentTarget);
@@ -894,12 +912,13 @@ function renderPrivacyBanner() {
   const learnMore = `<a class="cookie-banner__more" href="${resolveSiteUrl(STR.privacyUrl)}">${STR.learnMore}</a>`;
   privacyBanner.setAttribute('role', 'region');
   privacyBanner.setAttribute('aria-label', STR.privacySettings);
+  const renewing = privacyConsent?.analyticsPending === true;
   privacyBanner.innerHTML = `
     <div class="cookie-banner__inner">
-      <p class="cookie-banner__text">${STR.cookieIntro} ${learnMore}</p>
+      <p class="cookie-banner__text">${renewing ? STR.renewIntro : STR.cookieIntro} ${learnMore}</p>
       <div class="cookie-banner__actions">
-        <button type="button" class="btn btn--primary btn--small" data-consent-accept-all>${STR.acceptAll}</button>
-        <button type="button" class="btn btn--outline btn--small" data-consent-reject>${STR.rejectOptional}</button>
+        <button type="button" class="btn btn--primary btn--small" data-consent-accept-all>${renewing ? STR.renewAccept : STR.acceptAll}</button>
+        <button type="button" class="btn btn--outline btn--small" data-consent-reject>${renewing ? STR.renewReject : STR.rejectOptional}</button>
         ${learnMore}
         <button type="button" class="cookie-banner__settings" data-consent-settings>${STR.settings}</button>
       </div>
@@ -949,7 +968,7 @@ function createPrivacyDialog() {
   dialog.setAttribute('data-privacy-dialog', '');
   dialog.setAttribute('aria-labelledby', 'privacy-dialog-title');
   dialog.innerHTML = `
-    <form class="privacy-dialog__panel" data-privacy-form>
+    <div class="privacy-dialog__panel" data-privacy-form>
       <div class="privacy-dialog__header">
         <h2 id="privacy-dialog-title">${STR.privacySettings}</h2>
         <button type="button" class="privacy-dialog__close" data-privacy-close aria-label="${STR.close}">&times;</button>
@@ -982,17 +1001,17 @@ function createPrivacyDialog() {
       </fieldset>
       <div class="privacy-dialog__actions">
         <button type="button" class="btn btn--outline btn--small" data-privacy-close>${STR.cancel}</button>
-        <button type="submit" class="btn btn--primary btn--small">${STR.saveSettings}</button>
+        <button type="button" class="btn btn--primary btn--small" data-privacy-save>${STR.saveSettings}</button>
       </div>
-    </form>`;
+    </div>`;
   document.body.appendChild(dialog);
   privacyDialog = dialog;
 
   dialog.querySelectorAll('[data-privacy-close]').forEach((button) => {
     button.addEventListener('click', () => dialog.close());
   });
-  dialog.querySelector('[data-privacy-form]')?.addEventListener('submit', (event) => {
-    event.preventDefault();
+  // Panel preferencji nie jest formularzem kontaktowym mierzonym przez GA4.
+  dialog.querySelector('[data-privacy-save]').addEventListener('click', () => {
     const analytics = dialog.querySelector('[data-consent-category="analytics"]')?.checked || false;
     const maps = dialog.querySelector('[data-consent-category="maps"]')?.checked || false;
     savePrivacyConsent({ analytics, maps }, true);
@@ -1056,20 +1075,105 @@ function openPrivacySettings(focusCategory, trigger) {
   }
 }
 
-function readPrivacyConsent() {
+function storedDecision(key, version) {
   try {
-    const stored = JSON.parse(localStorage.getItem(PRIVACY_CONSENT_KEY) || 'null');
-    if (!stored || stored.version !== PRIVACY_CONSENT_VERSION) return null;
-    if (typeof stored.analytics !== 'boolean' || typeof stored.maps !== 'boolean') return null;
-    if (typeof stored.decidedAt !== 'string' || Number.isNaN(Date.parse(stored.decidedAt))) return null;
-    return stored;
-  } catch (error) {
+    const value = JSON.parse(localStorage.getItem(key) || 'null');
+    if (!value || value.version !== version) return null;
+    if (typeof value.analytics !== 'boolean' || typeof value.maps !== 'boolean') return null;
+    if (typeof value.decidedAt !== 'string' || Number.isNaN(Date.parse(value.decidedAt))) return null;
+    return value;
+  } catch {
     return null;
   }
 }
 
+// Awaryjna odmowa ma pierwszeństwo przed nieaktualną zgodą w localStorage.
+// Nie zawiera identyfikatora i nigdy nie uprawnia do włączenia usługi.
+function readOptOut() {
+  try {
+    const prefix = OPT_OUT_KEY + '=';
+    const item = document.cookie.split(';').map(pair => pair.trim()).find(pair => pair.startsWith(prefix));
+    if (item) return item.slice(prefix.length);
+  } catch {
+    return 'both';
+  }
+  try { return sessionStorage.getItem(OPT_OUT_KEY); } catch { return null; }
+}
+
+function setOptOut(value) {
+  try {
+    document.cookie = `${OPT_OUT_KEY}=${value}; Max-Age=${value ? 31536000 : 0}; Path=/; Secure; SameSite=Lax`;
+  } catch {}
+  rememberTabOptOut(value);
+}
+
+function rememberTabOptOut(value) {
+  try {
+    sessionStorage.removeItem(OPT_OUT_KEY);
+    if (value && !readOptOut()) sessionStorage.setItem(OPT_OUT_KEY, value);
+  } catch {}
+}
+
+function readPrivacyConsent() {
+  const saved = storedDecision(PRIVACY_CONSENT_KEY, PRIVACY_CONSENT_VERSION);
+  const old = saved ? null : storedDecision(PRIVACY_PREVIOUS_KEY, 2);
+  const optOut = readOptOut();
+  if (!saved && !old && !optOut) return null;
+  // Zgoda v2 dotyczyła pomiaru bez cookies. Odmowa i wybór mapy nadal obowiązują.
+  return {
+    analytics: Boolean(saved?.analytics && (!optOut || optOut === 'maps')),
+    maps: Boolean((saved || old)?.maps && (!optOut || optOut === 'analytics')),
+    analyticsPending: Boolean(old?.analytics && (!optOut || optOut === 'maps'))
+  };
+}
+
 function removeLegacyConsent() {
-  try { localStorage.removeItem('cookies-accepted'); } catch (error) {}
+  try { localStorage.removeItem('cookies-accepted'); } catch {}
+}
+
+function stopGoogleAnalytics() {
+  // Na czas zamykania dokumentu zablokuj także wysyłkę zdarzeń z kolejki GA4.
+  const policy = document.createElement('meta');
+  policy.httpEquiv = 'Content-Security-Policy';
+  policy.content = "connect-src 'self'; img-src 'self' data:";
+  document.head.appendChild(policy);
+  window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+  window.gtag('consent', 'update', { analytics_storage: 'denied' });
+  clearGoogleAnalyticsCookies(true);
+}
+
+function watchPrivacyConsent() {
+  function sync() {
+    const current = readPrivacyConsent();
+    if (privacyConsent?.analytics && !current?.analytics) stopGoogleAnalytics();
+    if (current?.analytics !== privacyConsent?.analytics || current?.maps !== privacyConsent?.maps ||
+        Boolean(current?.analyticsPending) !== Boolean(privacyConsent?.analyticsPending)) window.location.reload();
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === PRIVACY_CONSENT_KEY || event.key === PRIVACY_PREVIOUS_KEY || event.key === null) sync();
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) sync(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+  // Przy nieudanym zapisie nie ma zdarzenia storage.
+  if ('BroadcastChannel' in window) {
+    try {
+      privacyChannel = new BroadcastChannel(PRIVACY_CONSENT_KEY);
+      privacyChannel.onmessage = event => {
+        rememberTabOptOut(event.data);
+        sync();
+      };
+    } catch {}
+  }
+}
+
+function persistDecision(decision) {
+  try {
+    const encoded = JSON.stringify(decision);
+    localStorage.setItem(PRIVACY_CONSENT_KEY, encoded);
+    return localStorage.getItem(PRIVACY_CONSENT_KEY) === encoded;
+  } catch {
+    return false;
+  }
 }
 
 function savePrivacyConsent(selection, announce = false) {
@@ -1080,28 +1184,45 @@ function savePrivacyConsent(selection, announce = false) {
     maps: Boolean(selection.maps),
     decidedAt: new Date().toISOString()
   };
+  if (previous?.analytics && !next.analytics) stopGoogleAnalytics();
+  const saved = persistDecision(next);
+  if (saved) {
+    try { localStorage.removeItem(PRIVACY_PREVIOUS_KEY); } catch {}
+    if (readOptOut()) setOptOut('');
+    privacyChannel?.postMessage('');
+  } else {
+    // Nigdy nie zaczynaj pomiaru na podstawie zapisu, którego nie można potwierdzić.
+    const revokeAnalytics = !next.analytics;
+    const revokeMaps = !next.maps;
+    if (revokeAnalytics || (previous?.maps && revokeMaps)) {
+      const block = revokeAnalytics ? (revokeMaps ? 'both' : 'analytics') : 'maps';
+      setOptOut(block);
+      if (revokeAnalytics && revokeMaps) {
+        try { localStorage.removeItem(PRIVACY_CONSENT_KEY); } catch {}
+      }
+      privacyChannel?.postMessage(block);
+    }
+    next.analytics = Boolean(previous?.analytics && next.analytics);
+    next.maps = Boolean(previous?.maps && next.maps);
+    if (!previous?.analytics && selection.analytics && !(previous?.maps && !next.maps)) {
+      privacyDialog?.close();
+      showToast(STR.settingsFailed, 'error', 7500);
+      return;
+    }
+  }
 
-  try { localStorage.setItem(PRIVACY_CONSENT_KEY, JSON.stringify(next)); } catch (error) {}
   privacyConsent = next;
   setPrivacyBannerVisible(false);
   if (privacyDialog?.open) privacyDialog.close();
+  if (!next.analytics && !previous?.analytics) clearGoogleAnalyticsCookies();
 
-  const analyticsRevoked = previous?.analytics && !next.analytics;
-  const mapsRevoked = previous?.maps && !next.maps;
-  if (analyticsRevoked) {
-    window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
-    clearGoogleAnalyticsCookies();
-  }
-
-  // Przeładowanie usuwa już załadowany skrypt GA lub iframe mapy z dokumentu.
-  // Po starcie nowej strony odrzucone usługi nie są w ogóle pobierane.
-  if (analyticsRevoked || mapsRevoked) {
+  if ((previous?.analytics && !next.analytics) || (previous?.maps && !next.maps)) {
     window.location.reload();
     return;
   }
-
   applyPrivacyConsent(next);
-  if (announce) showToast(STR.settingsSaved, 'success');
+  if (!saved) showToast(STR.settingsFailed, 'error', 7500);
+  else if (announce) showToast(STR.settingsSaved, 'success');
 }
 
 function applyPrivacyConsent(consent) {
@@ -1113,8 +1234,10 @@ function applyPrivacyConsent(consent) {
 }
 
 function loadGoogleAnalytics() {
-  if (!GA_ALLOWED_HOSTS.has(window.location.hostname)) return;
+  if (!GA_ALLOWED_HOSTS.has(window.location.hostname) || !privacyConsent?.analytics || !readPrivacyConsent()?.analytics) return;
   if (document.getElementById('google-analytics-tag')) return;
+
+  window.gtag('consent', 'update', { analytics_storage: 'granted' });
 
   const script = document.createElement('script');
   script.id = 'google-analytics-tag';
@@ -1134,7 +1257,7 @@ function loadGoogleAnalytics() {
    wpisanych do formularza. Bez zgody lub poza produkcją nawigacja działa od razu. */
 function canSendAnalyticsEvents() {
   return Boolean(
-    privacyConsent?.analytics &&
+    privacyConsent?.analytics && !window[`ga-disable-${GA_MEASUREMENT_ID}`] &&
     GA_ALLOWED_HOSTS.has(window.location.hostname)
   );
 }
@@ -1261,17 +1384,23 @@ function initAnalyticsEvents() {
   });
 }
 
-function clearGoogleAnalyticsCookies() {
+function clearGoogleAnalyticsCookies(revoked = false) {
   const host = window.location.hostname;
   if (!GA_ALLOWED_HOSTS.has(host)) return;
   try {
-    const names = document.cookie.split(';').map(item => item.split('=')[0].trim());
-    for (const name of new Set(names)) {
+    const names = new Set(document.cookie.split(';').map(item => item.split('=')[0].trim()));
+    // Przy wycofaniu usuń też znane cookies kontaktu niewidoczne z innej podstrony.
+    if (revoked) {
+      names.add('_ga');
+      names.add('_ga_' + GA_MEASUREMENT_ID.slice(2));
+    }
+    const paths = ['/', '/kontakt/', '/en/contact/', '/de/kontakt/'];
+    for (const name of names) {
       if (!/^_(?:ga|gid|gat|gac)(?:_[a-zA-Z0-9_-]+)?$/.test(name)) continue;
-      const expired = `${name}=; Max-Age=0; Path=/; SameSite=Lax`;
-      document.cookie = expired;
-      for (const domain of new Set([host, 'zofiasiek.pl'])) {
-        document.cookie = `${expired}; Domain=${domain}`;
+      for (const path of paths) {
+        const expired = `${name}=; Max-Age=0; Path=${path}; Secure; SameSite=Lax`;
+        document.cookie = expired;
+        document.cookie = `${expired}; Domain=zofiasiek.pl`;
       }
     }
   } catch {

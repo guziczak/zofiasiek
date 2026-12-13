@@ -101,19 +101,20 @@
       </ul>
 
       <h2>6. Cookies, browser storage and optional services</h2>
-      <p>The website uses technically essential local and session storage to remember privacy settings and the scroll position. Optional services — Google Analytics 4 and the interactive Google Map — remain disabled until you give separate consent. Refusing consent does not restrict access to the website's content.</p>
-      <p><strong>Categories:</strong></p>
+      <p>Google Analytics 4 and the interactive Google map are off by default. You can decide separately whether to enable each service. All website content remains available if you decline.</p>
       <ul style="list-style: disc; padding-left: var(--space-lg); margin-bottom: var(--space-md); color: var(--color-muted);">
-        <li><strong>Essential</strong> — remembers the privacy decision and supports basic website functions; this category cannot be disabled.</li>
-        <li><strong>Analytics (optional)</strong> — Google Analytics 4, enabled only after consent to compile visit statistics.</li>
+        <li><strong>Essential</strong> — we use your browser’s local storage to remember your privacy settings and theme, and session storage to remember your scroll position. If the site cannot save your preferences, it may use an essential first-party cookie for up to one year. This cookie records only which services are turned off. If the browser also blocks this cookie, the tab can remember your choice in session storage.</li>
+        <li><strong>Analytics (optional)</strong> — with your consent, Google Analytics 4 uses cookies to compile visitor statistics.</li>
         <li><strong>Google Maps (optional)</strong> — the interactive map on the Contact page. Until consent is given, a locally hosted map image is shown without connecting to Google. Once the map is enabled, Google may receive information including the IP address and technical browser and device data and may store or read information on the device.</li>
       </ul>
-      <p>You can change your choices at any time using the <strong>Privacy settings</strong> button in the footer. If you withdraw consent, the website stops loading that service.</p>
+      <p>You can change your choices at any time. Open <strong>Privacy settings</strong> in the footer, untick the service you want to disable and select <strong>Save settings</strong>. The site will stop loading that service.</p>
 
       <h2>7. Google Analytics 4</h2>
-      <p>The website loads Google Analytics 4 (measurement ID <strong>G-VFS072VFK9</strong>) and sends measurement data to Google only after you consent to analytics. We use these statistics to see which content is popular and improve the website. Even with your consent, Google Analytics does not read or set analytics cookies on this site.</p>
-      <p>If you return to the site, your browser may include older Google Analytics cookies (such as <code>_ga</code>) in its first request to our web server. As the page starts loading, it deletes any such cookies it can access.</p>
+      <p>The site loads Google Analytics 4 (measurement ID <strong>G-VFS072VFK9</strong>) and sends measurement data to Google only after you consent to analytics using cookies. If you previously agreed to analytics without cookies, analytics will remain off until you give fresh consent.</p>
+      <p>We use statistics to see which content is popular and improve the site. Google Analytics sets and reads cookies on this site’s domain. The <code>_ga</code> cookie distinguishes users, and <code>_ga_VFS072VFK9</code> keeps track of the current session. <a href="https://support.google.com/analytics/answer/11397207?hl=en" target="_blank" rel="noopener noreferrer">Both cookies expire after two years by default</a>. Subsequent visits may renew this period, and your browser may shorten it.</p>
       <p>Measurement data may include the pages you visit, your interactions, traffic source, approximate location and information about your browser and device. Google also receives the IP address needed to establish the connection.</p>
+      <p>When your browser includes these cookies in a request, our hosting provider’s server (Caddy) receives their values. This can happen as early as the first request on a return visit. Caddy removes the <code>Cookie</code> header before forwarding the request to the Nginx server. Neither server records cookie values in its standard access logs.</p>
+      <p>When you withdraw consent for <strong>Analytics</strong> as described in section 6, the site stops further measurement and deletes the Google Analytics cookies it can access. Withdrawal does not automatically erase data already sent to Google.</p>
       <p>The service is provided by Google Ireland Limited and is activated on the basis of your consent. Google may process data outside the European Economic Area under the safeguards described in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and the information about <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">how Google uses data from partner websites</a>.</p>
 
       <h2>8. Data security</h2>
@@ -181,7 +182,7 @@
   <!-- Cookie Consent -->
   <div class="cookie-banner" role="dialog" aria-label="Cookie notice">
     <div class="cookie-banner__inner">
-      <p class="cookie-banner__text">We use essential browser storage. You can separately allow Google Analytics 4 and the interactive Google Map. <a href="../privacy-policy/">Learn more</a>.</p>
+      <p class="cookie-banner__text">We use essential browser storage. With your consent, Google Analytics 4 uses cookies to measure visits. You can enable Google Maps separately. <a href="../privacy-policy/">Learn more</a>.</p>
       <div class="cookie-banner__actions">
         <button class="btn btn--primary btn--small" data-accept>Accept</button>
         <button class="btn btn--outline btn--small" data-reject style="border-color: var(--color-footer-text); color: var(--color-footer-text);">Essential only</button>
@@ -212,6 +213,6 @@
       } catch (e) {}
     })();
   </script>
-  <script src="../../js/main.js?v=2f12009b3aec"></script>
+  <script src="../../js/main.js?v=5ba17e9bef53"></script>
 </body>
 </html>

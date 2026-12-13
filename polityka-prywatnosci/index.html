@@ -100,21 +100,22 @@
         <li>Wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych</li>
       </ul>
 
-      <h2>6. Pliki cookies, pamięć przeglądarki i usługi opcjonalne</h2>
-      <p>Strona korzysta z technicznie niezbędnej pamięci lokalnej i sesyjnej przeglądarki, aby zapamiętać ustawienia prywatności oraz pozycję przewijania. Opcjonalne usługi — Google Analytics 4 i interaktywna Mapa Google — pozostają wyłączone do czasu wyrażenia osobnej zgody. Brak zgody nie ogranicza dostępu do treści strony.</p>
-      <p><strong>Kategorie:</strong></p>
+      <h2>6. Pliki cookie, pamięć przeglądarki i usługi opcjonalne</h2>
+      <p>Google Analytics 4 i interaktywna Mapa Google są domyślnie wyłączone. O każdej usłudze decydujesz osobno. Bez zgody nadal masz dostęp do wszystkich treści strony.</p>
       <ul style="list-style: disc; padding-left: var(--space-lg); margin-bottom: var(--space-md); color: var(--color-muted);">
-        <li><strong>Niezbędne</strong> — zapamiętanie decyzji o prywatności i obsługa podstawowych funkcji strony; tej kategorii nie można wyłączyć.</li>
-        <li><strong>Analityka (opcjonalna)</strong> — Google Analytics 4 uruchamiany wyłącznie po zgodzie na tworzenie statystyk odwiedzin.</li>
+        <li><strong>Niezbędne</strong> — w pamięci lokalnej przeglądarki zapisujemy Twoje ustawienia prywatności i wybrany motyw, a w pamięci sesyjnej pozycję przewijania. Jeśli zapis ustawień się nie powiedzie, strona może użyć własnego, niezbędnego pliku cookie, który przez maksymalnie rok przechowuje wyłącznie informację o wyłączonych usługach. Jeśli przeglądarka blokuje również ten plik, decyzję może zapamiętać w pamięci sesyjnej karty.</li>
+        <li><strong>Analityka (opcjonalna)</strong> — za Twoją zgodą Google Analytics 4 korzysta z plików cookie do tworzenia statystyk odwiedzin.</li>
         <li><strong>Mapa Google (opcjonalna)</strong> — interaktywna mapa na stronie Kontakt. Do czasu zgody wyświetlany jest lokalny obraz mapy, bez połączenia z Google. Po włączeniu mapy Google może otrzymać m.in. adres IP oraz informacje techniczne o przeglądarce i urządzeniu, a także zapisywać lub odczytywać informacje na urządzeniu.</li>
       </ul>
-      <p>W każdej chwili możesz zmienić swoje wybory, klikając <strong>Ustawienia prywatności</strong> w stopce. Po wycofaniu zgody strona przestanie ładować daną usługę.</p>
+      <p>W każdej chwili możesz zmienić decyzję. Otwórz <strong>Ustawienia prywatności</strong> w stopce, odznacz wybraną usługę i kliknij <strong>Zapisz ustawienia</strong>. Strona przestanie ładować tę usługę.</p>
 
       <h2>7. Google Analytics 4</h2>
-      <p>Dopiero po Twojej zgodzie na analitykę strona ładuje Google Analytics 4 (identyfikator pomiaru <strong>G-VFS072VFK9</strong>) i wysyła dane pomiarowe do Google. Statystyki pomagają nam ocenić popularność treści i ulepszać stronę. Nawet po wyrażeniu zgody Google Analytics nie zapisuje ani nie odczytuje analitycznych plików cookie w tej witrynie.</p>
-      <p>Gdy wracasz na stronę, przeglądarka może wysłać do naszego serwera stare pliki cookie Google Analytics (np. <code>_ga</code>) już przy pierwszym żądaniu. Na początku ładowania strona usuwa te pliki, do których ma dostęp.</p>
+      <p>Strona uruchamia Google Analytics 4 (identyfikator pomiaru <strong>G-VFS072VFK9</strong>) i wysyła dane pomiarowe do Google dopiero po Twojej zgodzie na analitykę z plikami cookie. Jeśli wcześniejsza zgoda dotyczyła pomiarów bez plików cookie, analityka pozostanie wyłączona do czasu wyrażenia nowej zgody.</p>
+      <p>Statystyki pomagają nam ocenić popularność treści i ulepszać stronę. Google Analytics zapisuje i odczytuje pliki cookie w domenie tej strony. Plik <code>_ga</code> pozwala odróżniać użytkowników, a <code>_ga_VFS072VFK9</code> przechowuje informacje o bieżącej sesji. <a href="https://support.google.com/analytics/answer/11397207?hl=pl" target="_blank" rel="noopener noreferrer">Domyślny okres ważności obu plików</a> wynosi 2 lata. Może się on odnowić przy kolejnych wizytach, a przeglądarka może go skrócić.</p>
       <p>Dane pomiarowe mogą obejmować informacje o odwiedzonych podstronach, interakcjach, źródle wizyty, przybliżonej lokalizacji, przeglądarce i urządzeniu. Google otrzymuje również adres IP potrzebny do nawiązania połączenia.</p>
-      <p>Usługę dostarcza Google Ireland Limited, a podstawą jej uruchomienia jest Twoja zgoda. Google może przetwarzać dane także poza Europejskim Obszarem Gospodarczym na zasadach opisanych w <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Polityce prywatności Google</a> oraz informacji <a href="https://policies.google.com/technologies/partner-sites?hl=pl" target="_blank" rel="noopener noreferrer">jak Google wykorzystuje dane z witryn partnerów</a>.</p>
+      <p>Gdy przeglądarka dołącza te pliki cookie do żądania, serwer dostawcy hostingu (Caddy) otrzymuje ich wartości. Może to nastąpić już przy pierwszym żądaniu podczas kolejnej wizyty. Caddy usuwa nagłówek <code>Cookie</code> przed przekazaniem żądania do serwera Nginx. Standardowe dzienniki dostępu tych serwerów nie zawierają wartości plików cookie.</p>
+      <p>Gdy wyłączysz opcję <strong>Analityka</strong> zgodnie z pkt 6, strona zakończy pomiary i usunie pliki cookie Google Analytics, do których ma dostęp. Wycofanie zgody nie usuwa automatycznie danych przesłanych wcześniej do Google.</p>
+      <p>Usługę dostarcza Google Ireland Limited, a podstawą jej uruchomienia jest Twoja zgoda. Google może przetwarzać dane także poza Europejskim Obszarem Gospodarczym na zasadach opisanych w <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Polityce prywatności Google</a> oraz w opisie tego, <a href="https://policies.google.com/technologies/partner-sites?hl=pl" target="_blank" rel="noopener noreferrer">jak Google wykorzystuje dane z witryn partnerów</a>.</p>
 
       <h2>8. Bezpieczeństwo danych</h2>
       <p>Stosujemy odpowiednie środki techniczne i organizacyjne w celu ochrony Twoich danych osobowych przed nieuprawnionym dostępem, zmianą, ujawnieniem lub zniszczeniem. Strona korzysta z szyfrowania SSL.</p>
@@ -181,7 +182,7 @@
   <!-- Cookie Consent -->
   <div class="cookie-banner" role="dialog" aria-label="Informacja o plikach cookies">
     <div class="cookie-banner__inner">
-      <p class="cookie-banner__text">Używamy niezbędnej pamięci przeglądarki. Możesz osobno zezwolić na Google Analytics 4 i interaktywną Mapę Google. <a href="../polityka-prywatnosci/">Dowiedz się więcej</a>.</p>
+      <p class="cookie-banner__text">Używamy niezbędnej pamięci przeglądarki. Za Twoją zgodą Google Analytics 4 użyje cookies do pomiaru wizyt. Mapę Google możesz włączyć osobno. <a href="../polityka-prywatnosci/">Dowiedz się więcej</a>.</p>
       <div class="cookie-banner__actions">
         <button class="btn btn--primary btn--small" data-accept>Akceptuję</button>
         <button class="btn btn--outline btn--small" data-reject style="border-color: var(--color-footer-text); color: var(--color-footer-text);">Tylko niezbędne</button>
@@ -212,6 +213,6 @@
       } catch (e) {}
     })();
   </script>
-  <script src="../js/main.js?v=2f12009b3aec"></script>
+  <script src="../js/main.js?v=5ba17e9bef53"></script>
 </body>
 </html>
