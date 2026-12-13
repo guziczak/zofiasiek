@@ -265,6 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCookieConsent();
   initHeroCookiePlacement();
   initMobilePhoneCtaPlacement();
+  reportPendingCta();
   initAnalyticsEvents();
   initScrollTop();
   initRevealAnimations();
@@ -1132,6 +1133,7 @@ function removeLegacyConsent() {
 }
 
 function stopGoogleAnalytics() {
+  try { sessionStorage.removeItem(CTA_PENDING_KEY); } catch {}
   // Na czas zamykania dokumentu zablokuj także wysyłkę zdarzeń z kolejki GA4.
   const policy = document.createElement('meta');
   policy.httpEquiv = 'Content-Security-Policy';
@@ -1258,7 +1260,7 @@ function loadGoogleAnalytics() {
 function canSendAnalyticsEvents() {
   return Boolean(
     privacyConsent?.analytics && !window[`ga-disable-${GA_MEASUREMENT_ID}`] &&
-    GA_ALLOWED_HOSTS.has(window.location.hostname)
+    GA_ALLOWED_HOSTS.has(window.location.hostname) && readPrivacyConsent()?.analytics
   );
 }
 
@@ -1321,6 +1323,59 @@ function analyticsTopic(value) {
     : 'general';
 }
 
+// Przeglądarka może zamknąć stronę, zanim tag Google pobierze się po zgodzie.
+// Przy przejściu w tej samej karcie tylko strona docelowa zgłasza kliknięcie.
+const CTA_PENDING_KEY = 'zofiasiek-pending-cta';
+
+function rememberCta(link, parameters) {
+  if (link.pathname === location.pathname) return false;
+  const entry = JSON.stringify({
+    time: Date.now(),
+    source: location.pathname,
+    title: document.title,
+    target: link.pathname,
+    id: parameters.cta_id,
+    placement: parameters.cta_placement,
+    topic: parameters.contact_topic
+  });
+  try {
+    sessionStorage.setItem(CTA_PENDING_KEY, entry);
+    return sessionStorage.getItem(CTA_PENDING_KEY) === entry;
+  } catch {
+    try { sessionStorage.removeItem(CTA_PENDING_KEY); } catch {}
+    return false;
+  }
+}
+
+function reportPendingCta() {
+  let item;
+  try {
+    const raw = sessionStorage.getItem(CTA_PENDING_KEY);
+    if (!raw) return;
+    sessionStorage.removeItem(CTA_PENDING_KEY);
+    if (sessionStorage.getItem(CTA_PENDING_KEY) !== null) return;
+    item = JSON.parse(raw);
+  } catch {
+    return;
+  }
+  if (!canSendAnalyticsEvents()) return;
+  const decision = storedDecision(PRIVACY_CONSENT_KEY, PRIVACY_CONSENT_VERSION);
+  const age = Date.now() - item?.time;
+  if (!decision?.analytics || !Number.isFinite(age) || age < 0 || age > 30000 ||
+      Date.parse(decision.decidedAt) > item.time || item.target !== location.pathname ||
+      !/^\/[a-z0-9_./-]*$/i.test(item.source) || !/^[a-z0-9_-]{1,100}$/i.test(item.id) ||
+      !['header', 'footer', 'content', 'contact_details', 'error_page', 'mobile_floating'].includes(item.placement)) return;
+
+  sendAnalyticsEvent('cta_select', {
+    cta_id: item.id,
+    cta_destination: analyticsRouteId(location.pathname),
+    cta_placement: item.placement,
+    contact_topic: analyticsTopic(item.topic),
+    page_location: location.origin + item.source,
+    page_title: item.title
+  });
+}
+
 function initAnalyticsEvents() {
   document.addEventListener('click', (event) => {
     const link = event.target instanceof Element
@@ -1367,7 +1422,7 @@ function initAnalyticsEvents() {
       };
     }
 
-    if (!eventName || !parameters || !canSendAnalyticsEvents()) return;
+    if (event.defaultPrevented || !eventName || !parameters || !canSendAnalyticsEvents()) return;
 
     const sameContext = !link.hasAttribute('download') &&
       (link.getAttribute('target') || '_self').toLowerCase() === '_self';
@@ -1378,6 +1433,8 @@ function initAnalyticsEvents() {
       sendAnalyticsEvent(eventName, parameters);
       return;
     }
+
+    if (eventName === 'cta_select' && rememberCta(link, parameters)) return;
 
     event.preventDefault();
     navigateAfterAnalytics(eventName, parameters, link.href);
