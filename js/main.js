@@ -1235,8 +1235,13 @@ function applyPrivacyConsent(consent) {
   }
 }
 
+// Na stronie 404 pomijamy także zdarzenia, które mogłyby przenieść błędny adres na kolejną stronę.
+function isAnalyticsPage() {
+  return GA_ALLOWED_HOSTS.has(window.location.hostname) && !document.querySelector('.error-page');
+}
+
 function loadGoogleAnalytics() {
-  if (!GA_ALLOWED_HOSTS.has(window.location.hostname) || !privacyConsent?.analytics || !readPrivacyConsent()?.analytics) return;
+  if (!isAnalyticsPage() || !privacyConsent?.analytics || !readPrivacyConsent()?.analytics) return;
   if (document.getElementById('google-analytics-tag')) return;
 
   window.gtag('consent', 'update', { analytics_storage: 'granted' });
@@ -1260,7 +1265,7 @@ function loadGoogleAnalytics() {
 function canSendAnalyticsEvents() {
   return Boolean(
     privacyConsent?.analytics && !window[`ga-disable-${GA_MEASUREMENT_ID}`] &&
-    GA_ALLOWED_HOSTS.has(window.location.hostname) && readPrivacyConsent()?.analytics
+    isAnalyticsPage() && readPrivacyConsent()?.analytics
   );
 }
 
@@ -1304,7 +1309,6 @@ function analyticsPlacement(element) {
   if (element.closest('.header')) return 'header';
   if (element.closest('.footer')) return 'footer';
   if (element.closest('.contact-info')) return 'contact_details';
-  if (element.closest('.error-page')) return 'error_page';
   return 'content';
 }
 
@@ -1364,7 +1368,7 @@ function reportPendingCta() {
   if (!decision?.analytics || !Number.isFinite(age) || age < 0 || age > 30000 ||
       Date.parse(decision.decidedAt) > item.time || item.target !== location.pathname ||
       !/^\/[a-z0-9_./-]*$/i.test(item.source) || !/^[a-z0-9_-]{1,100}$/i.test(item.id) ||
-      !['header', 'footer', 'content', 'contact_details', 'error_page', 'mobile_floating'].includes(item.placement)) return;
+      !['header', 'footer', 'content', 'contact_details', 'mobile_floating'].includes(item.placement)) return;
 
   sendAnalyticsEvent('cta_select', {
     cta_id: item.id,
@@ -1377,6 +1381,7 @@ function reportPendingCta() {
 }
 
 function initAnalyticsEvents() {
+  if (!isAnalyticsPage()) return;
   document.addEventListener('click', (event) => {
     const link = event.target instanceof Element
       ? event.target.closest('a[href]')
